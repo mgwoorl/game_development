@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://cmuokqsrda1ap"]
+
+[ext_resource type="Texture2D" uid="uid://bki8ch41m7owj" path="res://assets/ship1.png" id="1_g2els"]
+[ext_resource type="Script" uid="uid://brdtm37fn1klr" path="res://scripts/control.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://g1ikj8xb5kup" path="res://assets/shield.png" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://dmh8pgldvab8s" path="res://assets/flame.png" id="4_dqkch"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qhqgy"]
+radius = 24.0
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_qhqgy")
+
+[node name="PositionLabel" type="Label" parent="."]
+visible = false
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 56.0
+offset_bottom = 31.0
+
+[node name="FlameSprite" type="Sprite2D" parent="."]
+position = Vector2(32, 32)
+rotation = 3.1415925
+texture = ExtResource("4_dqkch")
+
+[node name="ShipArea" type="Area2D" parent="."]
+
+[node name="ShipShape" type="CollisionShape2D" parent="ShipArea"]
+position = Vector2(32, 64)
+shape = SubResource("CircleShape2D_qhqgy")
+
+[node name="ShipSprite" type="Sprite2D" parent="ShipArea"]
+position = Vector2(32, 64)
+texture = ExtResource("1_g2els")
+
+[node name="ShieldSprite" type="Sprite2D" parent="ShipArea/ShipSprite"]
+texture = ExtResource("2_qhqgy")
